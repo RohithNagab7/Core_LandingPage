@@ -58,8 +58,8 @@ const SideBar = () => {
                     relative flex
                     ${
                       !isCollapsed
-                        ? 'justify-between p-3'
-                        : 'justify-center py-4 p-1'
+                        ? 'justify-between p-1 md:p-3'
+                        : 'justify-center p-1 md:py-4 md:p-1'
                     }
                     items-center 
                     rounded-2xl transition-all duration-300 ease-in-out
@@ -76,8 +76,8 @@ const SideBar = () => {
 
                     <div className="flex gap-2 items-center justify-center">
                       <navItem.icon
-                        size={isCollapsed ? 24 : 18}
-                        className={isActive ? 'text-[#947550]' : ''}
+                        // size={isCollapsed ? 24 : 18}
+                          className={`${isCollapsed ? 'w-4 h-4 md:w-6 md:h-6' : 'w-4.5 h-4.5'}`}
                       />
                       {!isCollapsed && (
                         <p className="font-normal">{navItem.label}</p>
@@ -147,15 +147,20 @@ const SideBar = () => {
   };
 
   return (
-    <aside
-      className={`${isCollapsed ? `w-18` : `max-w-70 w-[30%]`} h-full rounded-2xl bg-[#3D3936] flex flex-col justify-between items-center transition-all duration-400 ease-in-out text-[#b1b0af]`}
-    >
+     <aside
+        className={`
+          ${isCollapsed ? 'w-12 md:w-18' : 'w-70 md:max-w-70 md:w-[30%]'}
+           rounded-2xl bg-[#3D3936] flex flex-col justify-between items-center 
+          transition-all duration-400 ease-in-out text-[#b1b0af] 
+          ${!isCollapsed ? 'fixed left-0 top-0 z-50 md:relative m-2 h-[80%] md:h-full' : 'h-full relative md:relative'}
+        `}
+      >
       <div className="flex flex-col gap-6 rounded-t-2xl w-full">
         <div
           className={`flex ${isCollapsed ? 'justify-center' : 'justify-between'} items-center px-3 py-4`}
         >
           {!isCollapsed && (
-            <Image src={CoreImage} alt="logo" className="w-24 h-9" />
+            <Image src={CoreImage} alt="logo" className="w-18 md:w-24 h-9" />
           )}
 
           <ChevronsLeft
@@ -174,9 +179,12 @@ const SideBar = () => {
 
       <div className="px-3 w-full py-3">
         <button
-          className={`${isCollapsed ? `py-3 px-2` : `p-4`} rounded-2xl text-white flex items-center ${isCollapsed ? `justify-center` : `justify-start`} text-center gap-3 border w-full border-[#ffffff1A]`}
+          className={`${isCollapsed ? ` py-0 px-1 md:py-3 md:px-2` : `p-4`} rounded-2xl text-white flex items-center ${isCollapsed ? `justify-center` : `justify-start`} text-center gap-3 border w-full border-[#ffffff1A]`}
         >
-          <Bolt size={isCollapsed ? 24 : 18} />
+          <Bolt   className={`
+    ${isCollapsed ? 'w-24 h-12' : 'w-6 h-6'}
+    md:w-4 md:h-4
+  `} />
           {!isCollapsed && <span>Settings</span>}
         </button>
       </div>

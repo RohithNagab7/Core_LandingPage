@@ -9,18 +9,18 @@ interface props {
 
 const PeopleCard = ({item}: props) => {
   return (
-    <div className="flex flex-col gap-2 items-center justify-center border border-[#E5E5E4] px-2 py-6 rounded-3xl">
+    <div className="flex flex-col gap-2 items-center justify-center border border-[#E5E5E4] px-1 md:px-2 py-6 rounded-3xl">
         <div className='relative'>
 
       <Image
         src={item.userImage}
         alt={item.name}
-        className="relative size-34"
+        className="relative size-24 md:size-34"
       />
       <Image
         src={item.icon}
         alt="icon"
-        className="absolute right-0 bottom-0 size-12"
+        className="absolute -right-1 md:right-0 bottom-0 size-8 md:size-12"
       />
         </div>
       <div className='flex flex-col gap-1 justify-center items-center'>

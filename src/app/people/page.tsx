@@ -22,10 +22,10 @@ const PeoplePage = () => {
     endIndex,
   } = usePagination(results, 10);
   return (
-    <div className="relative flex flex-col p-4 rounded-2xl bg-white gap-4 min-h-0">
+    <div className="relative flex flex-col p-2 md:p-4 rounded-2xl bg-white gap-4 min-h-0">
       <PageHeader isPeoplePage={true} value={query} onChange={setQuery} />
 
-      <div className="flex-1 grid grid-cols-4 gap-4 overflow-y-auto">
+      <div className="flex-1 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-2 md:gap-4 overflow-y-auto">
         {pageData.length > 0 ? (
           pageData.map((item) => <PeopleCard item={item} key={item.id} />)
         ) : (

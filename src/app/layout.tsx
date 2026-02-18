@@ -17,12 +17,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${brother1816.variable} font-brother1816 bg-[#F7F7F7] antialiased h-dvh `}
+        className={`${brother1816.variable} font-brother1816 bg-[#F7F7F7] antialiased h-dvh max-w-screen`}
       >
-        <div className="flex justify-center items-start p-4 gap-4 w-full h-full">
+        <div className="flex justify-center items-start p-1 md:p-4 gap-2 md:gap-4 w-full h-full">
           <SideBar />
 
-          <div className="flex flex-col gap-4 transition-all duration-400 ease-in-out w-full h-full">
+          <div className="flex flex-col gap-4 transition-all duration-400 ease-in-out w-full max-w-[85%] md:max-w-full h-full">
             <Header />
             {children}
           </div>

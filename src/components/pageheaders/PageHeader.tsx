@@ -56,7 +56,7 @@ const PageHeader = (props: PageHeaderProps) => {
     <div className="flex gap-2">
       <div className='py-2 px-4 rounded-[40px] border border-[#E5E5E4] flex justify-center items-center gap-3'>
         <Calendar size={18} />
-        <p className='text-sm '>Nov 6, 2025 - Nov 6, 2025</p>
+        <p className='text-xs md:text-sm '>Nov 6, 2025 - Nov 6, 2025</p>
       </div>
       {filterIcon()}
       {downloadIcon()}
@@ -64,7 +64,7 @@ const PageHeader = (props: PageHeaderProps) => {
   );
 
   return (
-    <div className="flex justify-between items-center py-2">
+    <div className="flex flex-col gap-4 md:flex-row justify-between items-start md:items-center py-2">
       <div className="relative w-full max-w-md">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
         <input
